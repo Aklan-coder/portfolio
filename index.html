@@ -9,9 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-/* =====================================================================
-   EDIT COLORS / FONTS HERE
-   ===================================================================== */
 :root{
   --bg:#0A0F18;
   --bg-2:#111A2B;
@@ -39,7 +36,6 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-/* soft ambient glow + subtle grid */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
@@ -58,7 +54,7 @@ img{max-width:100%;display:block}
 .section h2{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin:14px 0 0;max-width:18ch}
 .section .lead{color:var(--muted);margin-top:14px;max-width:60ch}
 
-/* ---------- NAV ---------- */
+/* NAV */
 header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
   background:rgba(11,14,20,.72);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:62px}
@@ -79,7 +75,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px}
   .burger{display:block}
 }
 
-/* ---------- HERO ---------- */
+/* HERO */
 .hero{padding:78px 0 64px;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(38px,7vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:16px 0 0}
 .hero .sub{font-size:clamp(17px,2.4vw,22px);color:var(--muted);margin-top:18px;max-width:34ch}
@@ -93,8 +89,6 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px}
 .socials a{font-family:var(--mono);font-size:12px;color:var(--muted);
   border:1px solid var(--line);border-radius:7px;padding:6px 11px;transition:.16s}
 .socials a:hover{border-color:var(--amber);color:var(--amber)}
-
-/* photo + YOLO bounding box */
 .shot{position:relative;width:100%;max-width:300px;margin-left:auto;aspect-ratio:1;border-radius:12px;
   background:linear-gradient(135deg,#26303f,#161d28);overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
@@ -110,13 +104,13 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px}
   .shot{margin:0 auto;max-width:240px}
 }
 
-/* ---------- STAT STRIP ---------- */
+/* STATS */
 .stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);
   padding-top:26px;margin-top:8px}
 .stats .stat b{font-family:var(--mono);font-size:30px;color:var(--amber);font-weight:700;display:block;line-height:1}
 .stats .stat small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-/* ---------- CARD GRIDS ---------- */
+/* CARD GRIDS */
 .grid{display:grid;gap:16px;margin-top:36px}
 .g3{grid-template-columns:repeat(3,1fr)}
 .g4{grid-template-columns:repeat(4,1fr)}
@@ -130,13 +124,13 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px}
 .card p{font-size:13.5px;color:var(--muted)}
 .card .mono-label{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.06em}
 
-/* research */
+/* RESEARCH */
 .pub{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
 .pub .year{font-family:var(--mono);color:var(--amber);font-size:13px;flex:none}
 .pub h3{font-size:15.5px}
 .pub .venue{font-size:13px;color:var(--muted);margin-top:4px}
 
-/* projects */
+/* PROJECTS */
 .proj{cursor:pointer;padding:0;overflow:hidden;display:flex;flex-direction:column}
 .proj .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#1c2533,#10151e);
   display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--mono);font-size:12px}
@@ -146,20 +140,47 @@ nav{display:flex;align-items:center;justify-content:space-between;height:62px}
 .tag{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);
   border-radius:5px;padding:3px 8px}
 
-/* writing */
+/* WRITING */
 .post .date{font-family:var(--mono);font-size:12px;color:var(--amber)}
 
-/* contact */
+/* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
 .cline{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:10px}
 .cline b{color:var(--text)}
 
+/* =====================================================================
+   MOBILE FIXES
+   ===================================================================== */
+
+/* Fix 1 — research cards stack on mobile */
+@media (max-width:600px){
+  .pub{flex-direction:column;gap:6px}
+  .pub .year{margin-bottom:2px}
+}
+
+/* Fix 2 — reduce hero padding on mobile */
+@media (max-width:760px){
+  .hero{padding:40px 0 32px}
+}
+
+/* Fix 3 — tighten stats gap on mobile */
+@media (max-width:560px){
+  .stats{gap:20px}
+  .stats .stat b{font-size:24px}
+}
+
+/* Fix 4 — modal gallery 2 cols on mobile */
+@media (max-width:560px){
+  .modal .gallery{grid-template-columns:repeat(2,1fr)}
+  .modal .panel{padding:18px}
+}
+
 footer{border-top:1px solid var(--line);padding:28px 0;margin-top:40px;position:relative;z-index:1}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
   font-family:var(--mono);font-size:12px;color:var(--muted)}
 
-/* ---------- MODAL ---------- */
+/* MODAL */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
   background:rgba(5,7,11,.8);backdrop-filter:blur(4px);padding:22px}
 .modal.open{display:flex}
@@ -173,7 +194,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
   width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:18px}
 .modal .close:hover{border-color:var(--amber);color:var(--amber)}
 
-/* focus + reveal */
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s, transform .5s}
 .reveal.in{opacity:1;transform:none}
@@ -198,7 +218,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   </nav>
 </header>
 
-<!-- HERO -->
 <section id="home" class="wrap hero">
   <div>
     <p class="eyebrow">// Computer Engineering · PhD</p>
@@ -223,7 +242,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   </div>
 </section>
 
-<!-- STAT STRIP -->
 <div class="wrap">
   <div class="stats reveal">
     <div class="stat"><b>20+</b><small>Publications</small></div>
@@ -232,7 +250,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   </div>
 </div>
 
-<!-- ABOUT -->
 <section id="about" class="section wrap">
   <p class="eyebrow">// About</p>
   <h2>Researcher, builder, and systems thinker.</h2>
@@ -240,14 +257,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="grid g3" id="focus"></div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills" class="section wrap">
   <p class="eyebrow">// Skills</p>
   <h2>The tools behind the work.</h2>
   <div class="grid g4" id="skills-grid"></div>
 </section>
 
-<!-- RESEARCH -->
 <section id="research" class="section wrap">
   <p class="eyebrow">// Research</p>
   <h2>Publications &amp; selected work.</h2>
@@ -255,7 +270,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="grid" id="research-grid"></div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects" class="section wrap">
   <p class="eyebrow">// Projects</p>
   <h2>Things I've built.</h2>
@@ -263,7 +277,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="grid g3" id="projects-grid"></div>
 </section>
 
-<!-- WRITING -->
 <section id="writing" class="section wrap">
   <p class="eyebrow">// Research Notes</p>
   <h2>Ideas, notes, and reflections.</h2>
@@ -271,7 +284,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="grid g2" id="writing-grid"></div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="section wrap">
   <p class="eyebrow">// Contact</p>
   <h2>Let's build something that perceives.</h2>
@@ -280,7 +292,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       <p class="lead">Have a role, collaboration, or research question? Reach out — I'll get back to you.</p>
       <div style="margin-top:22px">
         <p class="cline"><b>Email</b> &nbsp; taiwoabdulahi15@gmail.com</p>
-        <p class="cline"><b>Location</b> &nbsp; Columbia, SC, USA</p>
+      
       </div>
     </div>
     <div class="socials" style="align-content:flex-start">
@@ -296,12 +308,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Abdulahi Akintayo Taiwo</span>
-    <span>// AI · Robotics · Computer Vision
-    </span>
+    <span>// AI · Robotics · Computer Vision</span>
   </div>
 </footer>
 
-<!-- PROJECT MODAL -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="panel">
     <button class="close" aria-label="Close">×</button>
@@ -315,11 +325,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 </div>
 
 <script>
-/* =====================================================================
-   EDIT YOUR CONTENT HERE — everything below drives the page.
-   ===================================================================== */
-
-// Your social/profile links — used everywhere on the page.
 const LINKS = {
   github:   "https://github.com/Aklan-coder",
   scholar:  "https://scholar.google.com/citations?user=NQfe0e4AAAAJ&hl=en",
@@ -376,7 +381,6 @@ const RESEARCH = [
   }
 ];
 
-// For each project: thumb (image path or null), video (path or null), gallery (image paths).
 const PROJECTS = [
   {
     name:"Variance-Aware Sensor Placement",
@@ -409,30 +413,21 @@ const WRITING = [
   { title:"Building Intelligent Systems for Real-World Impact", date:"Apr 2025", link:"https://substack.com/home/post/p-195040737" }
 ];
 
-/* =====================================================================
-   RENDER LOGIC — you usually don't need to touch below here.
-   ===================================================================== */
 const $ = s => document.querySelector(s);
 document.getElementById("yr").textContent = new Date().getFullYear();
-
-// wire social links
 document.querySelectorAll("a[data-k]").forEach(a=>{ const k=a.dataset.k; if(LINKS[k]) a.href=LINKS[k]; a.target="_blank"; a.rel="noopener"; });
 
-// focus cards
 $("#focus").innerHTML = FOCUS.map(f=>`
   <div class="card reveal"><h3>${f.title}</h3><p>${f.desc}</p></div>`).join("");
 
-// skills
 $("#skills-grid").innerHTML = SKILLS.map(s=>`
   <div class="card reveal"><h3>${s.name}</h3><p>${s.desc}</p></div>`).join("");
 
-// research
 $("#research-grid").innerHTML = RESEARCH.map(r=>`
   <a class="card reveal pub" href="${r.link}" target="_blank" rel="noopener">
     <div><h3>${r.title}</h3><p class="venue">${r.venue}</p></div>
     <span class="year">${r.year}</span></a>`).join("");
 
-// projects
 $("#projects-grid").innerHTML = PROJECTS.map((p,i)=>`
   <div class="card proj reveal" data-i="${i}" role="button" tabindex="0" aria-label="Open ${p.name}">
     <div class="thumb">${p.thumb?`<img src="${p.thumb}" alt="${p.name}">`:"// add a screenshot"}</div>
@@ -442,12 +437,10 @@ $("#projects-grid").innerHTML = PROJECTS.map((p,i)=>`
     </div>
   </div>`).join("");
 
-// writing
 $("#writing-grid").innerHTML = WRITING.map(w=>`
   <a class="card reveal post" href="${w.link}" target="_blank" rel="noopener">
     <p class="date">${w.date}</p><h3 style="margin-top:6px">${w.title}</h3></a>`).join("");
 
-// ---------- modal ----------
 const modal = $("#modal");
 function openProject(i){
   const p = PROJECTS[i];
@@ -472,7 +465,6 @@ document.addEventListener("keydown", e=>{
   if(card && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); openProject(+card.dataset.i); }
 });
 
-// ---------- mobile nav ----------
 const burger = $(".burger"), links = $(".navlinks");
 burger.addEventListener("click", ()=>{
   const open = links.classList.toggle("open");
@@ -480,11 +472,9 @@ burger.addEventListener("click", ()=>{
 });
 links.addEventListener("click", e=>{ if(e.target.tagName==="A") links.classList.remove("open"); });
 
-// ---------- scroll reveal ----------
 const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-// ---------- active nav on scroll ----------
 const navAs = [...document.querySelectorAll(".navlinks a")];
 const secs = navAs.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
 const io2 = new IntersectionObserver(es=>es.forEach(en=>{
