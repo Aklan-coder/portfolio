@@ -383,6 +383,16 @@ const RESEARCH = [
 
 const PROJECTS = [
   {
+    name:"Sparse-Depth Geometric Tracking",
+    short:"Tracking objects from radar-sparse depth grids — and finding the exact resolution where identification dies.",
+    tags:["Python","RANSAC","Kalman","Depth Sensing"],
+    desc:"Geometric detection, tracking, and prediction of objects from PrimeSense depth video on a mutable m×n spatial partition simulating a sparse mmWave radar array. Pure-geometry pipeline (RANSAC shape fits, competing-hypotheses classification, Mahalanobis-gated Kalman tracking) achieves 92–99.9% coverage with zero identity swaps — including through physical contact between objects. A resolution sweep locates the geometric identification cliff (~25 mm cells for a 61 mm ball), and a phase-2 experiment shows explainable learned models hold 0.99+ accuracy below that cliff — while a cross-dataset exam honestly reveals the win rides on scene-specific height cues.",
+    thumb:"assets/tracking_demo.gif",
+    video:null,
+    gallery:["assets/sweep_6panel.png","assets/learning_vs_geometry.png","assets/trajectory.png"],
+    links:[{label:"View Repo", url:"https://github.com/Aklan-coder/particleTracking"}]
+  },
+  {
     name:"Variance-Aware Sensor Placement",
     short:"Robust sensor placement for barrier coverage using variance-aware optimization.",
     tags:["Python","Optimization","Coverage"],
